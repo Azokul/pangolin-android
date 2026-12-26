@@ -13,8 +13,8 @@ android {
         applicationId = "net.pangolin.Pangolin"
         minSdk = 24
         targetSdk = 36
-        versionCode = 32
-        versionName = "0.9.1"
+        versionCode = 35
+        versionName = "0.12.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -99,6 +99,7 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.androidx.cardview)
     implementation(libs.androidx.browser)
+    implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.biometric.ktx.v140alpha02)
 
     testImplementation(libs.junit)
