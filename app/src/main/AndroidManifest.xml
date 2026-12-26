@@ -38,6 +38,10 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- No launcher icon, but they carry push notifications (FCM) and store updates:
+             excluding Play Services keeps push working while connected (fosrl/android#67). -->
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.android.vending" />
     </queries>
 
     <application

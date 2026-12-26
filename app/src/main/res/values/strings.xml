@@ -5,6 +5,9 @@
     <string name="disable_always_on_before_disconnect">Disable Always-On VPN in Android settings before disconnecting.</string>
     <string name="persistent_vpn_notification_title">Show Persistent VPN Notification</string>
     <string name="persistent_vpn_notification_summary">Keep a status notification while connected. A temporary notification may still appear when connecting or recovering. Android’s own VPN indicators are unaffected.</string>
+    <string name="vpn_permission_denied_title">VPN not allowed</string>
+    <string name="vpn_permission_denied_message">Android did not give Pangolin permission to start the VPN. If another app is set as Always-on VPN, turn that off, then try again.</string>
+    <string name="vpn_permission_open_settings">VPN settings</string>
     <string name="vpn_notification_permission_denied">Allow notifications for Pangolin in Android settings to show VPN status.</string>
 
     <!-- VPN app exclusion -->

@@ -63,7 +63,28 @@ class MainActivity : BaseNavigationActivity() {
             requestNotificationPermissionAndConnect()
         } else {
             Log.e("MainActivity", "VPN permission denied")
+            showVpnPermissionDenied()
         }
+    }
+
+    /**
+     * The consent dialog was cancelled or never shown (another app holds Always-On VPN, or
+     * Android 17 closes the dialog by itself, fosrl/android#78). Say so instead of failing silently.
+     */
+    private fun showVpnPermissionDenied() {
+        if (isFinishing || isDestroyed) return
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.vpn_permission_denied_title)
+            .setMessage(R.string.vpn_permission_denied_message)
+            .setPositiveButton(R.string.vpn_permission_open_settings) { _, _ ->
+                try {
+                    startActivity(Intent(Settings.ACTION_VPN_SETTINGS))
+                } catch (e: Exception) {
+                    Log.w("MainActivity", "Cannot open VPN settings", e)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private val notificationPermissionLauncher = registerForActivityResult(

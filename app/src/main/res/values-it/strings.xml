@@ -36,4 +36,7 @@
     <string name="miui_recents_lock_summary">Nella schermata delle app recenti tieni premuto Pangolin e tocca il lucchetto, così “Pulisci tutto” non la chiude.</string>
     <string name="vpn_always_on_title">VPN sempre attiva</string>
     <string name="vpn_always_on_summary">Apri le impostazioni VPN di Android, tocca l’ingranaggio accanto a Pangolin e attiva “VPN sempre attiva”: così la riavvia anche Android. Lascia spento “Blocca connessioni senza VPN”.</string>
+    <string name="vpn_permission_denied_title">VPN non consentita</string>
+    <string name="vpn_permission_denied_message">Android non ha dato a Pangolin il permesso di avviare la VPN. Se un\'altra app è impostata come VPN sempre attiva, disattivala e riprova.</string>
+    <string name="vpn_permission_open_settings">Impostazioni VPN</string>
 </resources>
