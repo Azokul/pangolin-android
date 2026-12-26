@@ -38,7 +38,6 @@ import net.pangolin.Pangolin.util.ConfigManager
 import net.pangolin.Pangolin.util.DnsServerAddress
 import net.pangolin.Pangolin.util.ExcludedApplications
 import net.pangolin.Pangolin.util.ScopedPreferenceDataStore
-import net.pangolin.Pangolin.util.ExcludedApplications
 import net.pangolin.Pangolin.util.TunnelManager
 import net.pangolin.Pangolin.util.XiaomiSetup
 
@@ -154,11 +153,15 @@ class SettingsActivity : BaseNavigationActivity(), PreferenceFragmentCompat.OnPr
         }
 
         private fun refreshExcludedAppsEntries() {
-            val count = preferenceManager.sharedPreferences
-                ?.getStringSet(ExcludedApplications.PREF_KEY, null)?.size ?: 0
-            findPreference<Preference>(EXCLUDED_APPS_ENTRY)?.summary =
-                if (count == 0) getString(R.string.excluded_apps_none)
-                else resources.getQuantityString(R.plurals.excluded_apps_count, count, count)
+            val prefs = preferenceManager.sharedPreferences
+            val only = prefs?.getString(ExcludedApplications.MODE_PREF_KEY, null) == ExcludedApplications.MODE_ONLY
+            val key = if (only) ExcludedApplications.ALLOWED_PREF_KEY else ExcludedApplications.PREF_KEY
+            val count = prefs?.getStringSet(key, null)?.size ?: 0
+            findPreference<Preference>(EXCLUDED_APPS_ENTRY)?.summary = when {
+                count == 0 -> getString(R.string.excluded_apps_none)
+                only -> resources.getQuantityString(R.plurals.vpn_only_apps_count, count, count)
+                else -> resources.getQuantityString(R.plurals.excluded_apps_count, count, count)
+            }
         }
     }
 
@@ -177,7 +180,6 @@ class SettingsActivity : BaseNavigationActivity(), PreferenceFragmentCompat.OnPr
             const val KEY_ORG_MODE_BANNER = "org_mode_banner"
             const val KEY_ORG_MODE_BUTTON = "org_mode_button"
             const val KEY_MANAGED_BANNER = "managed_banner"
-            const val EXCLUDED_APPS_ENTRY = "excludedAppsEntry"
 
             /** Rows that only inform; they stay readable while the tunnel is up. */
             val INFO_KEYS = setOf(KEY_TUNNEL_LOCK_INFO, KEY_ORG_BANNERS, KEY_ORG_MODE_BANNER, KEY_MANAGED_BANNER)
@@ -215,7 +217,6 @@ class SettingsActivity : BaseNavigationActivity(), PreferenceFragmentCompat.OnPr
             // Setup DNS settings dependencies
             setupDnsSettingsDependencies()
 
-            setupExcludedApps()
             setupReliability()
 
             // Observe tunnel state and disable settings when tunnel is active
@@ -451,8 +452,6 @@ class SettingsActivity : BaseNavigationActivity(), PreferenceFragmentCompat.OnPr
         
         override fun onResume() {
             super.onResume()
-            // The in-app list may have changed in ExcludedAppsActivity
-            refreshExcludedAppsEntries()
             refreshBatteryOptimizationEntry()
         }
 
@@ -494,26 +493,6 @@ class SettingsActivity : BaseNavigationActivity(), PreferenceFragmentCompat.OnPr
             findPreference<Preference>("batteryOptimizationEntry")?.summary = getString(
                 if (ok) R.string.battery_optimization_ok else R.string.battery_optimization_needed,
             )
-        }
-
-        private fun setupExcludedApps() {
-            findPreference<Preference>(EXCLUDED_APPS_ENTRY)?.setOnPreferenceClickListener {
-                startActivity(Intent(requireContext(), ExcludedAppsActivity::class.java))
-                true
-            }
-            refreshExcludedAppsEntries()
-        }
-
-        private fun refreshExcludedAppsEntries() {
-            val prefs = preferenceManager.sharedPreferences
-            val only = prefs?.getString(ExcludedApplications.MODE_PREF_KEY, null) == ExcludedApplications.MODE_ONLY
-            val key = if (only) ExcludedApplications.ALLOWED_PREF_KEY else ExcludedApplications.PREF_KEY
-            val count = prefs?.getStringSet(key, null)?.size ?: 0
-            findPreference<Preference>(EXCLUDED_APPS_ENTRY)?.summary = when {
-                count == 0 -> getString(R.string.excluded_apps_none)
-                only -> resources.getQuantityString(R.plurals.vpn_only_apps_count, count, count)
-                else -> resources.getQuantityString(R.plurals.excluded_apps_count, count, count)
-            }
         }
 
         // Update DNS settings based on current state
